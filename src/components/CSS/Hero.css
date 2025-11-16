@@ -1,0 +1,158 @@
+/* === Hero Section === */
+.hero-section {
+    min-height : 100vh;
+    background : linear-gradient(135deg, #0d6efd 0%, #1b1f3b 100%);
+    overflow   : hidden;
+    position   : relative;
+    display    : flex;
+    align-items: center;
+    padding-top: 80px;
+}
+
+.hero-illustration canvas {
+    width        : 400px !important;
+    height       : 400px !important;
+    border-radius: 10px;
+}
+
+@media (max-width: 992px) {
+    .hero-illustration canvas {
+        width : 100% !important;
+        height: 300px !important;
+    }
+}
+
+/* === Subtle Animated Gradient Circles (Background Decoration) === */
+.hero-section::before,
+.hero-section::after {
+    content      : "";
+    position     : absolute;
+    border-radius: 50%;
+    background   : radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    animation    : float-bubble 10s infinite ease-in-out;
+    z-index      : 0;
+}
+
+.hero-section::before {
+    width : 300px;
+    height: 300px;
+    top   : 10%;
+    left  : -100px;
+}
+
+.hero-section::after {
+    width          : 400px;
+    height         : 400px;
+    bottom         : -100px;
+    right          : -150px;
+    animation-delay: 5s;
+}
+
+/* === Text Section === */
+.hero-text {
+    z-index  : 2;
+    max-width: 500px;
+}
+
+.text-gradient {
+    background             : linear-gradient(90deg, #ffb347, #ffcc33);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* === Glassmorphic Input === */
+.glass-input {
+    background     : rgba(255, 255, 255, 0.15);
+    border         : 1px solid rgba(255, 255, 255, 0.3);
+    color          : #fff;
+    backdrop-filter: blur(8px);
+    transition     : all 0.3s ease;
+}
+
+.glass-input:focus {
+    outline     : none;
+    border-color: rgba(255, 255, 255, 0.6);
+    box-shadow  : 0 0 12px rgba(255, 255, 255, 0.3);
+}
+
+.glass-input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* === Gradient Button === */
+.btn-gradient {
+    background: linear-gradient(90deg, #ff7eb3, #ff758c);
+    color     : #fff;
+    border    : none;
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.btn-gradient:hover {
+    transform : translateY(-2px);
+    box-shadow: 0 8px 15px rgba(255, 120, 150, 0.4);
+}
+
+/* === Floating Animation for Image or 3D Canvas === */
+.floating-img {
+    animation: float 4s ease-in-out infinite;
+}
+
+/* === Keyframes === */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes float-bubble {
+
+    0%,
+    100% {
+        transform: translateY(0);
+        opacity  : 0.6;
+    }
+
+    50% {
+        transform: translateY(-20px);
+        opacity  : 1;
+    }
+}
+
+/* === Responsive Design === */
+@media (max-width: 992px) {
+    .hero-section {
+        text-align : center;
+        padding-top: 100px;
+    }
+
+    .hero-text {
+        margin-bottom: 2rem;
+    }
+
+    .hero-illustration {
+        margin-top: 2rem;
+    }
+
+    .hero-illustration img,
+    .hero-illustration canvas {
+        max-width: 80%;
+        height   : auto;
+    }
+}
+
+@media (max-width: 576px) {
+    .btn-gradient {
+        font-size: 0.9rem;
+        padding  : 0.5rem 1rem;
+    }
+
+    .glass-input {
+        max-width: 250px;
+    }
+}
